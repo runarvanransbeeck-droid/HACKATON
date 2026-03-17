@@ -8,6 +8,23 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
-  return <Welcome />;
+export async function clientLoader() {
+  const answer = await fetch("https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian")
+  const meals = await answer.json()
+  return(meals)
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+  const {meals} = loaderData
+
+  return (
+    <>
+      <ul>
+        {meals.map((meal)=>(
+          <li>{meal}</li>
+        ))}
+      </ul>
+      <Welcome />
+    </>
+);
 }
